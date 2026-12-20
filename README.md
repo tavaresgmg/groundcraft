@@ -1,31 +1,22 @@
 # Groundcraft
 
-Evidence-driven autonomous work for Codex.
+A Codex plugin that helps an agent choose the scope of a task, check its work and recognize decisions that need a human.
 
-Groundcraft gives Codex one adaptive operating method instead of a catalog of commands. Codex can select its skill implicitly when substantial software, research, analysis, planning, decision, artifact, review, or operational work matches the description. The method scales to task type, size, and risk, acts autonomously on safe local work, and stops for human decisions or external consequences.
+[Install](#install) · [Methodology](docs/methodology.md) · [Evaluation cases](evals/cases.json) · [Validation](#validate)
 
-It stays lightweight for casual conversation, simple translation or formatting, trivial stable facts, and free ideation. Domain skills remain in charge of their own procedures.
+![Groundcraft CLI showing a successful structural check and four case names](docs/images/overview.webp)
 
-## What it optimizes
+## How it works
 
-- verified outcomes and useful deliverables, not generated volume;
-- autonomy proportional to reversibility;
-- small coherent changes and evidence worth the user's wait;
-- minimal sufficient context;
-- maintainable code without unnecessary ceremony;
-- useful research and decisions without pretending every prompt is a software project.
+**Ground → Trace → Shape → Build → Prove → Land**
 
-The operating loop is:
+Take a [one-line label change](evals/cases.json). The agent reads the target and its focused test, changes the label, then runs that test. A [payment migration](evals/cases.json) calls for a different scope, a rollback plan and explicit authority before making a consequential change.
 
-```text
-Ground -> Trace -> Shape -> Build -> Prove -> Land
-```
-
-See [the methodology](docs/methodology.md) for the constitution, classifiers, authority model, and completion contract.
+The plugin scales its approach to the task and its risks. Codex can select the skill automatically. Existing domain skills still provide their own procedures. The screenshot shows structural validation and a list of cases. Behavioral results require separate runs and review.
 
 ## When to use it
 
-Groundcraft is the cross-cutting option when one task must move from uncertain intent to a verified outcome while respecting authority. More specialized systems remain better fits for their own lane:
+Choose Groundcraft for work that spans planning, implementation and verification. For a more specialized task, start with the relevant tool.
 
 | Need | Better fit |
 | --- | --- |
@@ -37,9 +28,7 @@ Groundcraft is the cross-cutting option when one task must move from uncertain i
 | Browser-heavy QA and release operations | gstack |
 | Reusable engineering knowledge and workflow catalog | Compound Engineering |
 
-Groundcraft composes with domain skills instead of replacing them. It is not a spec store, project manager, browser suite, or command catalog.
-
-The reason to keep a separate system is narrow: Codex already supplies skills, plans, goals, subagents, and task continuity; Groundcraft adds one small policy layer for when to use them, what authority exists, which context matters, and what evidence permits completion across domains. That distinction is now tested against native Codex and a neutral sham. Until reviewed comparisons discriminate outcomes, Groundcraft makes no superiority claim.
+See [the evaluation guide](evals/README.md) for comparisons with native Codex and a neutral control.
 
 ## Install
 
